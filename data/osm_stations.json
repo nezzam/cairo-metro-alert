@@ -1,0 +1,1995 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API via overpass-rust v.0.3.7",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-27T06:57:50Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 312555676,
+  "lat": 29.9598395,
+  "lon": 31.2580736,
+  "tags": {
+    "int_name": "Maadi",
+    "name": "المعادى",
+    "name:ar": "المعادى",
+    "name:de": "Maadi",
+    "name:en": "Maadi",
+    "name:fa": "معادى",
+    "name:fr": "Maadi",
+    "name:ml": "മഅദി",
+    "note": "station remains so it will show up on transport layer (and others) - the rest of metro station still taged using public_transport",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 316631605,
+  "lat": 30.0055338,
+  "lon": 31.2079768,
+  "tags": {
+    "alt_name": "أم المصريين",
+    "electrified": "rail",
+    "elevator": "yes",
+    "name": "أم المصريين",
+    "name:ar": "أم المصريين",
+    "name:de": "Omm El Misryeen",
+    "name:en": "Omm El Misryeen",
+    "name:fa": "ام المصریین",
+    "name:fr": "Omm El Misryeen",
+    "name:ml": "ഉമ്മുൽ മിസ്രിയീൻ",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q5017773",
+    "wikipedia": "en:Cairo Metro Line 2"
+  }
+},
+{
+  "type": "node",
+  "id": 316632871,
+  "lat": 30.0357796,
+  "lon": 31.2003443,
+  "tags": {
+    "alt_name": "البحوث",
+    "int_name": "Bohooth",
+    "layer": "-1",
+    "name": "البحوث",
+    "name:ar": "البحوث",
+    "name:de": "Behooth",
+    "name:en": "Behooth",
+    "name:fa": "بحوث",
+    "name:fr": "Behooth",
+    "name:ml": "ബെഹൂസ്",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 316632940,
+  "lat": 30.0382224,
+  "lon": 31.2120446,
+  "tags": {
+    "int_name": "Dokki",
+    "name": "الدقى",
+    "name:ar": "الدقى",
+    "name:de": "Dokki",
+    "name:en": "Dokki",
+    "name:fa": "دقى",
+    "name:fr": "Dokki",
+    "name:ml": "ദക്കി",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 316632961,
+  "lat": 30.0419584,
+  "lon": 31.2250592,
+  "tags": {
+    "addr:city": "القاهرة",
+    "addr:city:en": "Cairo",
+    "addr:province": "القاهرة",
+    "addr:province:en": "Cairo",
+    "int_name": "Gezira",
+    "name": "الأوبرا",
+    "name:ar": "الأوبرا",
+    "name:de": "Oper",
+    "name:en": "Opera",
+    "name:es": "Ópera",
+    "name:fa": "اپرا",
+    "name:fr": "Opéra",
+    "name:ml": "ഓപ്പറ",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 316633428,
+  "lat": 30.0439485,
+  "lon": 31.2353785,
+  "tags": {
+    "int_name": "Sadat",
+    "name": "السادات",
+    "name:ar": "السادات",
+    "name:de": "Sadat",
+    "name:en": "Sadat",
+    "name:fa": "سادات",
+    "name:fr": "Sadat",
+    "name:ml": "സാദാത്ത്",
+    "name:zh": "萨达特",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 316634158,
+  "lat": 30.0711007,
+  "lon": 31.2450193,
+  "tags": {
+    "int_name": "Massara",
+    "name": "مسره",
+    "name:ar": "مسره",
+    "name:de": "Massara",
+    "name:en": "Massara",
+    "name:fa": "مسره",
+    "name:fr": "Massara",
+    "name:ml": "മസറ",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 316634715,
+  "lat": 30.0805647,
+  "lon": 31.2453510,
+  "tags": {
+    "int_name": "Rod El-Farag",
+    "name": "محطة مترو روض الفرج",
+    "name:ar": "محطة مترو روض الفرج",
+    "name:de": "Rawd El-Farag",
+    "name:en": "Rawd El-Farag",
+    "name:fa": "روض الفرج",
+    "name:fr": "Rawd El-Farag",
+    "name:ml": "റൗദ് അൽ-ഫറഗ്",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q10276098",
+    "wikimedia_commons": "Category:El Farag metro station"
+  }
+},
+{
+  "type": "node",
+  "id": 316634831,
+  "lat": 30.0883026,
+  "lon": 31.2454098,
+  "tags": {
+    "alt_name": "سانت تيريزا",
+    "int_name": "Sainte Teresa",
+    "name": "سانت تيريزا",
+    "name:ar": "سانت تيريزا",
+    "name:de": "Sainte Teresa",
+    "name:en": "Sainte Teresa",
+    "name:fa": "سنت ترزا",
+    "name:fr": "Sainte Teresa",
+    "name:ml": "സെൻ്റ് തെരേസ",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q18280662"
+  }
+},
+{
+  "type": "node",
+  "id": 316635179,
+  "lat": 30.1040913,
+  "lon": 31.2461248,
+  "tags": {
+    "alt_name": "المظلات",
+    "int_name": "Mezallat",
+    "name": "المظلات",
+    "name:ar": "المظلات",
+    "name:de": "Al-Mezallat",
+    "name:en": "Al-Mezallat",
+    "name:fa": "مظلات",
+    "name:fr": "Al-Mezallat",
+    "name:ml": "അൽ-മെസല്ലത്ത്",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q10275983"
+  }
+},
+{
+  "type": "node",
+  "id": 316636980,
+  "lat": 29.8488841,
+  "lon": 31.3342033,
+  "tags": {
+    "int_name": "Helwan",
+    "name": "حلوان",
+    "name:ar": "حلوان",
+    "name:de": "Helwan",
+    "name:en": "Helwan",
+    "name:fa": "حلوان",
+    "name:fr": "Helwan",
+    "name:ml": "ഹെൽവാൻ",
+    "network": "مترو انفاق القاهرة",
+    "opening_hours": "Mo-Su 05:00-24:00",
+    "operator": "الهيئة القومية للأنفاق",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wheelchair": "no",
+    "wikidata": "Q10275853",
+    "wikipedia": "ar:محطة حلوان"
+  }
+},
+{
+  "type": "node",
+  "id": 316638605,
+  "lat": 29.9258484,
+  "lon": 31.2876941,
+  "tags": {
+    "alt_name": "طره الأسمنت",
+    "name": "طرة الأسمنت",
+    "name:ar": "طرة الأسمنت",
+    "name:de": "Tora El-Asmant",
+    "name:en": "Tora El-Asmant",
+    "name:fa": "طرا آل اسمنت",
+    "name:fr": "Tora El-Asmant",
+    "name:ml": "ത്വറ അൽ-അസ്മന്ത്",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 316638613,
+  "lat": 29.9361514,
+  "lon": 31.2817074,
+  "tags": {
+    "name": "كوتسكا",
+    "name:ar": "كوتسكا",
+    "name:de": "Kozzika",
+    "name:en": "Kozzika",
+    "name:fa": "كوتسكا",
+    "name:fr": "Kozzika",
+    "name:ml": "കൊസിക്ക",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 316638736,
+  "lat": 29.9528426,
+  "lon": 31.2634668,
+  "tags": {
+    "addr:city": "Cairo",
+    "alt_name": "ثكنات المعادي",
+    "alt_name:en": "Sakanat Al-Maadi",
+    "int_name": "Thakanat El-Maadi",
+    "name": "ثكنات المعادي",
+    "name:ar": "ثكنات المعادي",
+    "name:de": "Thakanat El-Maadi",
+    "name:en": "Thakanat El-Maadi",
+    "name:fa": "ثكنات المعادی",
+    "name:fr": "Thakanat El-Maadi",
+    "name:ml": "തക്കാനാത്ത് അൽ-മഅദി",
+    "network": "مترو أنفاق القاهرة",
+    "note": "station remains so it will show up on transport layer (and others) - the rest of metro station still taged using public_transport",
+    "operator": "الهيئة القومية للأنفاق",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wheelchair": "no",
+    "wikidata": "Q3254772",
+    "wikipedia": "en:List of Cairo Metro stations"
+  }
+},
+{
+  "type": "node",
+  "id": 316643091,
+  "lat": 30.1143455,
+  "lon": 31.3139000,
+  "tags": {
+    "alt_name": "محطة مترو حلمية الزيتون",
+    "alt_name:ar": "محطه مترو حلميه الزيتون",
+    "alt_name:en": "Helmyet Al Zayton Metro Station",
+    "int_name": "Helmeyet El-Zaitoun",
+    "name": "حلمية الزيتون",
+    "name:ar": "حلمية الزيتون",
+    "name:de": "Helmeyet Al-Zaitoun",
+    "name:en": "Helmeyet Al-Zaitoun Metro Station",
+    "name:fa": "حلمیت الزيتون",
+    "name:fr": "Helmeyet Al-Zaitoun",
+    "name:ml": "ഹെൽമിയത്ത് അൽ-സൈത്തൂൺ",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 329978615,
+  "lat": 30.0453923,
+  "lon": 31.2442760,
+  "tags": {
+    "name": "نجيب",
+    "name:ar": "محمد نجيب",
+    "name:en": "Mohamed Naguib",
+    "name:fa": "محمد نجيب",
+    "name:fr": "Mohammed Naguib",
+    "name:ml": "മുഹമ്മദ് നഗീബ്",
+    "name:zh": "内吉布",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 2110350259,
+  "lat": 29.9701006,
+  "lon": 31.2506712,
+  "tags": {
+    "int_name": "Hadayeq El-Maadi",
+    "name": "حدائق المعادى",
+    "name:ar": "حدائق المعادى",
+    "name:de": "Maadi Gärten",
+    "name:en": "Hadayeq El-Maadi",
+    "name:fa": "حدائق المعادى",
+    "name:fr": "Jardins Maadi",
+    "name:ml": "മഅദി തോട്ടങ്ങൾ",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 2181318225,
+  "lat": 30.0977898,
+  "lon": 31.2454368,
+  "tags": {
+    "int_name": "Khalafawy",
+    "name": "الخلفاوي",
+    "name:ar": "الخلفاوي",
+    "name:de": "Al-Khalafawy",
+    "name:en": "Al-Khalafawy",
+    "name:fa": "خلفاوی",
+    "name:fr": "Al-Khalafawy",
+    "name:ml": "അൽ-ഖലഫാവി",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q10275910",
+    "wikimedia_commons": "Category:Khalafawy Metro station"
+  }
+},
+{
+  "type": "node",
+  "id": 5007646022,
+  "lat": 30.0843667,
+  "lon": 31.3292503,
+  "tags": {
+    "name": "محطة مترو كلية البنات",
+    "name:ar": "محطة مترو كلية البنات",
+    "name:en": "Koleyet El Banat subway station",
+    "name:fa": "کلیت البنات",
+    "name:ml": "കുലയത്ത് അൽ-ബനാത്ത്",
+    "operator": "Cairo Metro",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5194246947,
+  "lat": 29.9820300,
+  "lon": 31.2422043,
+  "tags": {
+    "name": "دار السلام",
+    "name:ar": "دار السلام",
+    "name:de": "Dar Al-Salam",
+    "name:en": "Dar Al-Salam",
+    "name:fa": "دار السلام",
+    "name:fr": "Dar Al-Salam",
+    "name:ml": "ദാർ അൽ-സലാം",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5194246950,
+  "lat": 29.9954381,
+  "lon": 31.2313586,
+  "tags": {
+    "alt_name": "الزهراء",
+    "int_name": "El-Zahraa'",
+    "name": "الزهراء",
+    "name:ar": "الزهراء",
+    "name:de": "Al-Zahraa",
+    "name:en": "Al-Zahraa",
+    "name:fa": "زهرا",
+    "name:fr": "Al-Zahraa",
+    "name:ml": "അൽ-സഹ്‌റ",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5194295702,
+  "lat": 30.0618510,
+  "lon": 31.2460174,
+  "tags": {
+    "air_conditioning": "yes",
+    "alt_name": "محطة مترو الشهداء",
+    "alt_name:ar": "محطه مترو الشهداء",
+    "alt_name:en": "Ramses Metro Station",
+    "int_name": "Shuhada (previously: Mubarak)",
+    "loc_name": "محطة مترو رمسيس",
+    "loc_name:ar": "محطه مترو رمسيس",
+    "loc_name:en": "Ramsis Metro Station",
+    "name": "الشهداء",
+    "name:ar": "الشهداء",
+    "name:de": "Shuhada",
+    "name:en": "Shuhada",
+    "name:fa": "شهدا",
+    "name:fr": "Shuhada",
+    "name:ml": "ഷൂഹദ",
+    "name:zh": "烈士",
+    "old_name": "مبارك",
+    "old_name:ar": "مبارك",
+    "old_name:en": "Mubarak",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5194348141,
+  "lat": 30.0733290,
+  "lon": 31.3011479,
+  "tags": {
+    "int_name": "Cairo Fair",
+    "name": "أرض المعارض",
+    "name:ar": "أرض المعارض",
+    "name:de": "Kairo Kirmesplatz",
+    "name:en": "Cairo Fairground",
+    "name:fa": "نمایشگاه قاهره",
+    "name:fr": "Foire du Caire",
+    "name:ml": "ഫെയർസോൺ",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5194348142,
+  "lat": 30.0727858,
+  "lon": 31.2840893,
+  "tags": {
+    "int_name": "Abbassiya",
+    "name": "العباسية",
+    "name:ar": "العباسية",
+    "name:de": "Abbassia",
+    "name:en": "Abbassia",
+    "name:fa": "عباسیه",
+    "name:fr": "Abbassia",
+    "name:ml": "അബ്ബാസിയ",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5194348143,
+  "lat": 30.0653633,
+  "lon": 31.2764414,
+  "tags": {
+    "int_name": "Abdou Pasha",
+    "name": "عبده باشا",
+    "name:ar": "عبده باشا",
+    "name:de": "Abdo Basha",
+    "name:en": "Abdou Pasha",
+    "name:fa": "عبدو پاشا",
+    "name:fr": "Abdou Pasha",
+    "name:ml": "അബ്ദു പാഷ",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wheelchair": "yes",
+    "wikidata": "Q18349827",
+    "wikipedia": "en:Abdou Pasha station"
+  }
+},
+{
+  "type": "node",
+  "id": 5194348146,
+  "lat": 30.0537108,
+  "lon": 31.2558750,
+  "tags": {
+    "int_name": "Bab El Shaaria",
+    "name": "باب الشعرية",
+    "name:ar": "باب الشعرية",
+    "name:de": "Bab el Shaaria",
+    "name:en": "Bab el Shaaria",
+    "name:fa": "باب الشعریه",
+    "name:fr": "Bab el Shaaria",
+    "name:ml": "ബാബ് അൽ-ഷഅറിയ",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q20311888",
+    "wikipedia": "en:Bab El Shaariya station"
+  }
+},
+{
+  "type": "node",
+  "id": 5194348148,
+  "lat": 30.0913176,
+  "lon": 31.3264965,
+  "tags": {
+    "int_name": "Al Ahram",
+    "name": "الاهرام",
+    "name:ar": "الاهرام",
+    "name:de": "Al Ahram",
+    "name:en": "Al Ahram",
+    "name:fa": "اهرام",
+    "name:fr": "Al Ahram",
+    "name:ml": "അൽ-അഹ്റാം",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5194348149,
+  "lat": 30.0524299,
+  "lon": 31.2468990,
+  "tags": {
+    "int_name": "Ataba",
+    "name": "العتبة",
+    "name:ar": "العتبة",
+    "name:de": "Attaba",
+    "name:en": "Attaba",
+    "name:fa": "عتبه",
+    "name:fr": "Attaba",
+    "name:ml": "അത്തബ",
+    "name:zh": "阿塔巴",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5194348153,
+  "lat": 30.0729480,
+  "lon": 31.3173959,
+  "tags": {
+    "name": "الإستاد",
+    "name:ar": "الإستاد",
+    "name:de": "Stadion",
+    "name:en": "Stadium",
+    "name:fa": "ورزشگاه",
+    "name:fr": "Stade",
+    "name:ml": "സ്റ്റേഡിയം",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5218109287,
+  "lat": 30.0058496,
+  "lon": 31.2295229,
+  "tags": {
+    "int_name": "Mar Girgis",
+    "name": "مار جرجس",
+    "name:ar": "مار جرجس",
+    "name:de": "Mar Girgis",
+    "name:en": "Mar Girgis",
+    "name:fa": "مار جرجس",
+    "name:fr": "Mar Girgis",
+    "name:ml": "മാർ ഗിർഗിസ്",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5344953908,
+  "lat": 29.8971871,
+  "lon": 31.3040668,
+  "tags": {
+    "int_name": "Hadayeq Helwan",
+    "name": "حدائق حلوان",
+    "name:ar": "حدائق حلوان",
+    "name:de": "Hadayeq Helwan",
+    "name:en": "Hadayeq Helwan",
+    "name:fa": "حدائق حلوان",
+    "name:fr": "Hadayeq Helwan",
+    "name:ml": "ഹദായിഖ് ഹെൽവാൻ",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5344953909,
+  "lat": 29.8794379,
+  "lon": 31.3134042,
+  "tags": {
+    "int_name": "Wadi Hof",
+    "name": "وادي حوف",
+    "name:ar": "وادي حوف",
+    "name:de": "Wadi Hof",
+    "name:en": "Wadi Hof",
+    "name:fa": "وادی حوف",
+    "name:fr": "Wadi Hof",
+    "name:ml": "വാദി ഹോഫ്",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5344953911,
+  "lat": 29.8626591,
+  "lon": 31.3250068,
+  "tags": {
+    "int_name": "Ain Helwan",
+    "name": "عين حلوان",
+    "name:ar": "عين حلوان",
+    "name:ar1": "محطة عين حلوان",
+    "name:de": "Ain Helwan",
+    "name:en": "Ain Helwan",
+    "name:fa": "عين حلوان",
+    "name:fr": "Ain Helwan",
+    "name:ml": "ഐൻ ഹെൽവാൻ",
+    "network": "مترو انفاق القاهرة",
+    "operator": "الهيئة القومية للأنفاق",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5348846068,
+  "lat": 29.9061043,
+  "lon": 31.2997264,
+  "tags": {
+    "int_name": "El-Maasara",
+    "name": "المعصرة",
+    "name:ar": "المعصرة",
+    "name:de": "Al-Maasara",
+    "name:en": "Al-Maasara",
+    "name:fa": "معصره",
+    "name:fr": "Al-Maasara",
+    "name:ml": "അൽ-മഅസറ",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5349031066,
+  "lat": 30.1520818,
+  "lon": 31.3357665,
+  "tags": {
+    "alt_name": "محطة مترو المرج",
+    "alt_name:en": "Al Marg Metro Station",
+    "int_name": "El-Marg",
+    "name": "المرج",
+    "name:ar": "المرج",
+    "name:de": "Al Marj",
+    "name:en": "Al Marj",
+    "name:fa": "مرج",
+    "name:fr": "Al Marj",
+    "name:ml": "അൽ-മർഗ്",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q5350666"
+  }
+},
+{
+  "type": "node",
+  "id": 5349031067,
+  "lat": 30.1392826,
+  "lon": 31.3244931,
+  "tags": {
+    "addr:city": "القاهرة",
+    "addr:city:en": "Cairo",
+    "addr:country": "EG",
+    "addr:province": "القاهرة",
+    "addr:province:en": "Cairo",
+    "air_conditioning": "no",
+    "alt_name": "محطة مترو عزبة النخل",
+    "alt_name:ar": "محطه مترو عزبه النخل",
+    "alt_name:en": "Ezbet Al Nakhl Metro Station",
+    "int_name": "Ezbet El-Nakhl",
+    "internet_access": "no",
+    "level": "0",
+    "name": "عزبة النخل",
+    "name:ar": "محطة عزبة النخل",
+    "name:de": "Ezbet en Nakhl",
+    "name:en": "Ezbet en Nakhl Metro Station",
+    "name:fa": "عزبت النخل",
+    "name:fr": "Ezbet en Nakhl",
+    "name:ml": "എസ്ബെത്ത്  അൽ-നഖൽ",
+    "network": "Line 1 of Cairo Metro (Blue line)",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5349031069,
+  "lat": 30.1310378,
+  "lon": 31.3190751,
+  "tags": {
+    "air_conditioning": "no",
+    "alt_name": "محطة مترو عين شمس",
+    "alt_name:ar": "مترو عين شمس",
+    "alt_name:en": "Ain Shams Metro Station",
+    "int_name": "Ain Shams",
+    "internet_access": "no",
+    "name": "عين شمس",
+    "name:ar": "محطه مترو عين شمس",
+    "name:ar1": "عين شمس",
+    "name:de": "Ain Shams",
+    "name:en": "Ain Shams Metro Station",
+    "name:fa": "عين شمس",
+    "name:fr": "Ain Shams",
+    "name:ml": "ഐൻ ഷംസ്",
+    "network": "Line 1 Cairo Metro (Blue line)",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5349031070,
+  "lat": 30.1213801,
+  "lon": 31.3139749,
+  "tags": {
+    "air_conditioning": "no",
+    "alt_name": "محطة مترو المطارية",
+    "alt_name:ar": "محطه مترو المطاريه",
+    "alt_name:en": "Al Matarya Metro Station",
+    "int_name": "El-Matareyya",
+    "name": "المطرية",
+    "name:ar": "محطه مترو المطرية",
+    "name:de": "El-Matareyya",
+    "name:en": "El-Matareyya Metro Station",
+    "name:fa": "مطريه",
+    "name:fr": "El-Matareyya",
+    "name:ml": "അൽ-മത്തറിയ",
+    "network": "Line 1 Cairo Metro (Blue line)",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5349031073,
+  "lat": 30.1051989,
+  "lon": 31.3099368,
+  "tags": {
+    "alt_name": "محطة مترو حدائق الزيتون",
+    "alt_name:ar": "محطه مترو حدائق الزيتون",
+    "alt_name:en": "Hadayek Al Zayton Metro Station",
+    "int_name": "Hadayeq El-Zaitoun",
+    "name": "حدائق الزيتون",
+    "name:ar": "حدائق الزيتون",
+    "name:de": "Hadayeq Al-Zaitoun",
+    "name:en": "Hadayeq Al-Zaitoun Metro Station",
+    "name:fa": "حدائق الزيتون",
+    "name:fr": "Hadayeq Al-Zaitoun",
+    "name:ml": "ഹദായിഖ് അൽ-സൈത്തൂൺ",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5349031074,
+  "lat": 30.0980698,
+  "lon": 31.3047494,
+  "tags": {
+    "alt_name": "محطة مترو سراي القبة",
+    "alt_name:ar": "محطه مترو سرايا القبه",
+    "alt_name:en": "Saray Al Koba Metro Station",
+    "int_name": "Saray El-Qobba",
+    "name": "سراي القبة",
+    "name:ar": "سراي القبة",
+    "name:de": "Saray Al-Qobba",
+    "name:en": "Saray Al-Qobba Metro Station",
+    "name:fa": "سرای القبه",
+    "name:fr": "Saray Al-Qobba",
+    "name:ml": "സറായ് അൽ-ഖുബ്ബ",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5349031075,
+  "lat": 30.0903392,
+  "lon": 31.2981109,
+  "tags": {
+    "alt_name": "محطة مترو حمامات القبة",
+    "alt_name:ar": "محطه مترو حمامات القبه",
+    "alt_name:en": "Hmamat Al Koba Metro Station",
+    "int_name": "Hammamat El-Qobba",
+    "name": "حمامات القبة",
+    "name:ar": "حمامات القبة",
+    "name:de": "Hammamat Al-Qobba",
+    "name:en": "Hammamat Al-Qobba Metro Station",
+    "name:fa": "حمامات القبه",
+    "name:fr": "Hammamat Al-Qobba",
+    "name:ml": "ഹമാമാത്ത് അൽ-ഖുബ്ബ",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5349031076,
+  "lat": 30.0869694,
+  "lon": 31.2938181,
+  "tags": {
+    "alt_name": "محطة مترو كبري القبة",
+    "alt_name:ar": "محطه مترو كبري القبه",
+    "alt_name:en": "Kobri Al Koba Metro Station",
+    "int_name": "Kobri El-Qobba",
+    "name": "كوبري القبة",
+    "name:ar": "كوبري القبة",
+    "name:de": "Kobri Al-Qobba",
+    "name:en": "Kobri Al-Qobba",
+    "name:fa": "كوبری القبه",
+    "name:fr": "Kobri Al-Qobba",
+    "name:ml": "കോബ്രി അൽ-ഖുബ്ബ",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5349031077,
+  "lat": 30.0822064,
+  "lon": 31.2878414,
+  "tags": {
+    "alt_name": "محطة مترو منشية الصدر",
+    "alt_name:ar": "محطه مترو منشية الصدر",
+    "alt_name:en": "Manshet Al Sadr Metro Station",
+    "int_name": "Manshiet El-Sadr",
+    "name": "منشية الصدر",
+    "name:ar": "منشية الصدر",
+    "name:de": "Manshiet Al-Sadr",
+    "name:en": "Manshiet Al-Sadr",
+    "name:fa": "منشیت الصدر",
+    "name:fr": "Manshiet Al-Sadr",
+    "name:ml": "മൻഷിയത്ത് അൽ-സദർ",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5349031078,
+  "lat": 30.0772574,
+  "lon": 31.2778133,
+  "tags": {
+    "alt_name": "محطة مترو الدمرداش",
+    "alt_name:ar": "محطة مترو الدمرداش",
+    "alt_name:en": "Al Demerdash Metro Station",
+    "int_name": "El-Demerdash",
+    "name": "الدمرداش",
+    "name:ar": "الدمرداش",
+    "name:de": "Al-Demerdash",
+    "name:en": "Al-Demerdash",
+    "name:fa": "دمرداش",
+    "name:fr": "Al-Demerdash",
+    "name:ml": "അൽ-ദമർദാഷ്",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q10275722"
+  }
+},
+{
+  "type": "node",
+  "id": 5349031080,
+  "lat": 30.0689640,
+  "lon": 31.2646738,
+  "tags": {
+    "alt_name": "محطة مترو غمرة",
+    "alt_name:ar": "محطه مترو غمره",
+    "alt_name:en": "Ghamra Metro Station",
+    "int_name": "Ghamra",
+    "name": "غمرة",
+    "name:ar": "الغمرة",
+    "name:de": "Ghamra",
+    "name:en": "Ghamra",
+    "name:fa": "غمره",
+    "name:fr": "Ghamra",
+    "name:ml": "ഗമ്ര",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5349031081,
+  "lat": 30.0535567,
+  "lon": 31.2388016,
+  "tags": {
+    "alt_name": "الإسعاف",
+    "alt_name:ar": "الإسعاف",
+    "alt_name:en": "El Esaaf",
+    "int_name": "Gamal AbdAlNasser",
+    "name": "ناصر",
+    "name:ar": "ناصر",
+    "name:de": "Nasser",
+    "name:en": "Nasser",
+    "name:fa": "ناصر",
+    "name:fr": "Nasser",
+    "name:ml": "നാസർ",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5349031086,
+  "lat": 30.0365680,
+  "lon": 31.2380818,
+  "tags": {
+    "alt_name": "مترو سعد زغلول",
+    "int_name": "Saad Zaghloul",
+    "name": "سعد زغلول",
+    "name:ar": "سعد زغلول",
+    "name:de": "Saad Zaghloul",
+    "name:en": "Saad Zaghloul",
+    "name:fa": "سعد زغلول",
+    "name:fr": "Saad Zaghloul",
+    "name:ml": "സഅദ് സഗ്ലൂൽ",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5349031090,
+  "lat": 30.0292488,
+  "lon": 31.2353861,
+  "tags": {
+    "int_name": "AlSayyeda Zeinab",
+    "name": "السيدة زينب",
+    "name:ar": "السيدة زينب",
+    "name:de": "Sayyeda Zeinab",
+    "name:en": "Sayyeda Zeinab",
+    "name:fa": "سیده زینب",
+    "name:fr": "Sayyeda Zeinab",
+    "name:ml": "സയ്യിദ സൈനബ്",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5349031092,
+  "lat": 30.0176827,
+  "lon": 31.2312066,
+  "tags": {
+    "int_name": "El-Malek El-Saleh",
+    "name": "الملك الصالح",
+    "name:ar": "الملك الصالح",
+    "name:de": "Al-Malek Al-Saleh",
+    "name:en": "Al-Malek Al-Saleh",
+    "name:fa": "الملک الصالح",
+    "name:fr": "Al-Malek Al-Saleh",
+    "name:ml": "അൽ-മലിക് അൽ-സാലെഹ്",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "train": "yes",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 5349031096,
+  "lat": 29.9463299,
+  "lon": 31.2735808,
+  "tags": {
+    "alt_name": "طرا البلد",
+    "int_name": "Tora El-Balad",
+    "name": "طرة البلد",
+    "name:ar": "طرة البلد",
+    "name:de": "Tora El-Balad",
+    "name:en": "Tora El-Balad",
+    "name:fa": "طرا البلد",
+    "name:fr": "Tora El-Balad",
+    "name:ml": "ത്വറ അൽബലദ്",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5353444300,
+  "lat": 30.1635097,
+  "lon": 31.3382720,
+  "tags": {
+    "int_name": "New El-Marg",
+    "name": "المرج الجديدة",
+    "name:ar": "المرج الجديدة",
+    "name:de": "New El-Marg",
+    "name:en": "New El-Marg",
+    "name:fa": "مرج جديد",
+    "name:fr": "New El-Marg",
+    "name:ml": "പുതിയ അൽ-മർഗ്",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5353485467,
+  "lat": 30.0573315,
+  "lon": 31.2425378,
+  "tags": {
+    "name": "عرابي",
+    "name:ar": "عرابي",
+    "name:de": "Orabi",
+    "name:en": "Orabi",
+    "name:fa": "عرابی",
+    "name:fr": "Orabi",
+    "name:ml": "ഒറാബി",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q10276204"
+  }
+},
+{
+  "type": "node",
+  "id": 7153613350,
+  "lat": 30.1180729,
+  "lon": 31.3398266,
+  "tags": {
+    "name": "محطة مترو ألف مسكن",
+    "name:ar": "مترو ألف مسكن",
+    "name:en": "Alf Maskan",
+    "name:fa": "الف مسکن",
+    "name:ml": "അൽഫ് മസ്‌കാൻ",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 7153613351,
+  "lat": 30.1223062,
+  "lon": 31.3439721,
+  "tags": {
+    "name": "نادي الشمس‎",
+    "name:en": "El Shams Club",
+    "name:fa": "باشگاه الشمس",
+    "name:fr": "El Shams Club",
+    "name:ml": "നാദി അൽ-ഷംസ്",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 7153613352,
+  "lat": 30.1011092,
+  "lon": 31.3327620,
+  "tags": {
+    "name": "هارون",
+    "name:ar": "هارون",
+    "name:en": "Haroun",
+    "name:fa": "هارون",
+    "name:fr": "Haroun",
+    "name:ml": "ഹാറൂൺ",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 7153613353,
+  "lat": 30.1079599,
+  "lon": 31.3381815,
+  "tags": {
+    "name": "هليوبوليس",
+    "name:ar": "هليوبوليس",
+    "name:en": "Heliopolis",
+    "name:fa": "هلیوپولیس",
+    "name:fr": "Heliopolis",
+    "name:ml": "ഹീലിയോപോളിസ്",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 9159388948,
+  "lat": 30.1470316,
+  "lon": 31.4215168,
+  "tags": {
+    "name": "عدلى منصور",
+    "name:ar": "عدلى منصور",
+    "name:en": "Adly Mansour",
+    "name:fa": "عدلى منصور",
+    "name:fr": "Adli Mansour",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q106678973"
+  }
+},
+{
+  "type": "node",
+  "id": 9159388949,
+  "lat": 30.1438828,
+  "lon": 31.4048488,
+  "tags": {
+    "name": "الهايكستب‎",
+    "name:ar": "الهايكستب‎",
+    "name:en": "El Haykestep",
+    "name:fa": "هایکستپ",
+    "name:fr": "El Haykestep",
+    "name:ml": "അൽ-ഹൈക്കെസ്തെപ്പ്",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 9159388950,
+  "lat": 30.1404081,
+  "lon": 31.3944800,
+  "tags": {
+    "name": "عمر بن الخطاب‎",
+    "name:ar": "عمر بن الخطاب‎",
+    "name:en": "Omar Ebn Elkhatab",
+    "name:fa": "عمر بن الخطاب‎",
+    "name:fr": "Omar ibn al-Khattâb",
+    "name:ml": "ഉമർ ഇബ്നു അൽ ഖത്താബ്",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 9159388951,
+  "lat": 30.1347604,
+  "lon": 31.3840616,
+  "tags": {
+    "name": "قباء‎",
+    "name:ar": "قباء‎",
+    "name:en": "Qubaa",
+    "name:fa": "قبا",
+    "name:fr": "Qubaa",
+    "name:ml": "ഖുബ",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 9159388952,
+  "lat": 30.1309653,
+  "lon": 31.3730901,
+  "tags": {
+    "name": "هشام بركات‎",
+    "name:ar": "هشام بركات‎",
+    "name:en": "Hesham Barakat",
+    "name:fa": "هشام بركات‎",
+    "name:fr": "Hicham Barakat",
+    "name:ml": "ഹിഷാം ബറക്കാത്ത്",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q106678977"
+  }
+},
+{
+  "type": "node",
+  "id": 9159388953,
+  "lat": 30.1281171,
+  "lon": 31.3605199,
+  "tags": {
+    "name": "النزهة‎",
+    "name:ar": "النزهة‎",
+    "name:en": "El Nozha",
+    "name:fa": "نزهه",
+    "name:fr": "El Nozha",
+    "name:ml": "അൽ-നുസ്ഹ",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q106678978"
+  }
+},
+{
+  "type": "node",
+  "id": 9160333614,
+  "lat": 29.9811369,
+  "lon": 31.2119752,
+  "tags": {
+    "name": "المنيب",
+    "name:ar": "المنيب",
+    "name:en": "Al-Mounib",
+    "name:fa": "منيب",
+    "name:fr": "Al Mounib",
+    "name:ml": "അൽ-മുനീബ്",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 9160395525,
+  "lat": 29.9954853,
+  "lon": 31.2086140,
+  "tags": {
+    "internet_access": "no",
+    "name": "ساقية مكي",
+    "name:ar": "ساقية مكي",
+    "name:de": "Sakiat Mekki",
+    "name:en": "Sakiat Mekki",
+    "name:fa": "ساقیت مکی",
+    "name:fr": "Sakiat Mekki",
+    "name:ml": "സാഖിയത്ത് മെക്കി",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q10276120"
+  }
+},
+{
+  "type": "node",
+  "id": 9162042095,
+  "lat": 30.0259937,
+  "lon": 31.2012032,
+  "tags": {
+    "int_name": "Cairo University",
+    "name": "جامعة القاهرة",
+    "name:ar": "جامعة القاهرة",
+    "name:en": "Cairo University",
+    "name:es": "Universidad de El Cairo",
+    "name:fa": "دانشگاه قاهره",
+    "name:fr": "Université du Caire",
+    "name:ml": "കെയ്റോ സർവകലാശാല",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q10276203",
+    "wikipedia": "en:Cairo University station"
+  }
+},
+{
+  "type": "node",
+  "id": 9162042096,
+  "lat": 30.0172948,
+  "lon": 31.2040345,
+  "tags": {
+    "name": "فيصل",
+    "name:ar": "فيصل",
+    "name:de": "Faisal",
+    "name:en": "Faisal",
+    "name:fa": "فيصل",
+    "name:fr": "Faisal",
+    "name:ml": "ഫൈസൽ",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q10275754",
+    "wikimedia_commons": "Category:Faysal Metro station"
+  }
+},
+{
+  "type": "node",
+  "id": 9162042097,
+  "lat": 30.0105702,
+  "lon": 31.2071246,
+  "tags": {
+    "bridge": "yes",
+    "electrified": "rail",
+    "int_name": "Giza",
+    "name": "جيزة",
+    "name:ar": "جيزة",
+    "name:de": "Giza",
+    "name:en": "Giza",
+    "name:fa": "جیزه",
+    "name:fr": "Giza",
+    "name:ml": "ഗിസ",
+    "operator": "The Egyptian Co. for Metro Management & Operation",
+    "operator:ar": "الشركة المصرية لإدارة وتشغيل المترو",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q10275831",
+    "wikimedia_commons": "Category:El Giza Station"
+  }
+},
+{
+  "type": "node",
+  "id": 9164359293,
+  "lat": 30.1240927,
+  "lon": 31.2434932,
+  "tags": {
+    "int_name": "Shobra El Kheima",
+    "name": "شبرا الخيمة",
+    "name:ar": "شبرا الخيمة",
+    "name:de": "Shobra Al-Kheima",
+    "name:en": "Shobra Al-Kheima",
+    "name:fa": "شبرا الخیمه",
+    "name:fr": "Shobra Al-Kheima",
+    "name:ml": "ഷുബ്ര അൽ-ഖൈമ",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 9164359294,
+  "lat": 30.1137638,
+  "lon": 31.2487433,
+  "tags": {
+    "gtfs:stop_id": "50",
+    "int_name": "Koliet El-Zeraa",
+    "name": "كلية الزراعة",
+    "name:ar": "كلية الزراعة",
+    "name:de": "Koliet El-Zeraa",
+    "name:en": "Koliet El-Zeraa",
+    "name:fa": "دانشکده کشاورزی",
+    "name:fr": "Koliet El-Zeraa",
+    "name:ml": "കലിയത്ത് അൽ-സറഅ",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 9710900077,
+  "lat": 30.0622622,
+  "lon": 31.2679740,
+  "tags": {
+    "int_name": "El Geish",
+    "name": "الجيش",
+    "name:ar": "الجيش",
+    "name:de": "El Geish",
+    "name:en": "El Geish",
+    "name:fa": "جيش",
+    "name:fr": "El Geish",
+    "name:ml": "അൽ-ഗെയ്ഷ്",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wheelchair": "yes",
+    "wikidata": "Q20717306",
+    "wikipedia": "en:El-Geish station"
+  }
+},
+{
+  "type": "node",
+  "id": 10099279472,
+  "lat": 30.0554909,
+  "lon": 31.2322096,
+  "tags": {
+    "name": "ماسبيرو",
+    "name:ar": "ماسبيرو",
+    "name:de": "Masbero",
+    "name:en": "Masbero",
+    "name:fa": "ماسبيرو",
+    "name:fr": "Masbero",
+    "name:ml": "മാസ്ബെറോ",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 10099279485,
+  "lat": 30.0624040,
+  "lon": 31.2225161,
+  "tags": {
+    "name": "صفاء حجازي",
+    "name:ar": "صفاء حجازي",
+    "name:de": "Safaa Hegazy",
+    "name:en": "Safaa Hegazy",
+    "name:fa": "صفا حجازی",
+    "name:fr": "Safaa Hegazy",
+    "name:ml": "സഫാ ഹിഗാസി",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 10099279487,
+  "lat": 30.0667936,
+  "lon": 31.2129901,
+  "tags": {
+    "name": "الکيت کات",
+    "name:ar": "الکيت کات",
+    "name:de": "Kit-kat",
+    "name:en": "Kit-kat",
+    "name:fa": "کيت-کات",
+    "name:fr": "Kit-kat",
+    "name:ml": "കിറ്റ്-കാറ്റ്",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11328539169,
+  "lat": 30.1022462,
+  "lon": 31.1842088,
+  "tags": {
+    "name": "محطه مترو محور الضبعة  (محور روض الفرج)",
+    "name:ar": "محطه مترو محور الضبعة  (محور روض الفرج)",
+    "name:en": "El-Dabaa Axis Metro Station (Rod El-Farag Axis)",
+    "network": "مترو القاهرة الكبرى",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11495591793,
+  "lat": 30.1018837,
+  "lon": 31.1841656,
+  "tags": {
+    "name": "محطه مترو محور الضبعة  (محور روض الفرج)",
+    "name:ar": "محطه مترو محور الضبعة  (محور روض الفرج)",
+    "name:en": "El-Dabaa Axis Metro Station (Rod El-Farag Axis)",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11495591819,
+  "lat": 30.0964108,
+  "lon": 31.1995819,
+  "tags": {
+    "name": "الطريق الدائري",
+    "name:en": "Ring Road",
+    "name:fa": "جاده کمربندی",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11495591841,
+  "lat": 30.0932033,
+  "lon": 31.2088797,
+  "tags": {
+    "name": "القومية",
+    "name:en": "Al-Kawmeiah",
+    "name:fa": "القومية",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11495591842,
+  "lat": 30.0821151,
+  "lon": 31.2104856,
+  "tags": {
+    "name": "البوهي",
+    "name:en": "Al-Bohy",
+    "name:fa": "بوهی",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11495591853,
+  "lat": 30.0759487,
+  "lon": 31.2075611,
+  "tags": {
+    "name": "إمبابة",
+    "name:ar": "إمبابة",
+    "name:en": "Imbaba",
+    "name:fa": "امبابه",
+    "name:ml": "ഇംബാബ",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11495611079,
+  "lat": 30.0697816,
+  "lon": 31.2053352,
+  "tags": {
+    "name": "السودان",
+    "name:ar": "السودان",
+    "name:en": "Sudan",
+    "name:fa": "سودان",
+    "name:ml": "സുഡാൻ",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11923457960,
+  "lat": 30.0584617,
+  "lon": 31.2010183,
+  "tags": {
+    "name": "وادي النيل",
+    "name:en": "Wadi El Nile",
+    "name:fa": "وادی نیل",
+    "name:ml": "വാദി അൽ-നീൽ",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q106678996",
+    "wikipedia": "en:Wadi El Nile station"
+  }
+},
+{
+  "type": "node",
+  "id": 11923472283,
+  "lat": 30.0509547,
+  "lon": 31.1996873,
+  "tags": {
+    "name": "جامعة الدول",
+    "name:en": "Gamet El Dowel",
+    "name:fa": "جامعت الدول",
+    "name:ml": "ഗാമഅത്ത് അൽ-ദുവൽ",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q106678997",
+    "wikipedia": "en:Gamat El Dowal station"
+  }
+},
+{
+  "type": "node",
+  "id": 11923472313,
+  "lat": 30.0375445,
+  "lon": 31.1955031,
+  "tags": {
+    "name": "محطة مترو بولاق الدكرور",
+    "name:en": "Bulaq El-Dakroor",
+    "name:fa": "بولاق الدكرور",
+    "name:ml": "ബുലാഖ് അൽ-ദക്രൂർ",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q106678998",
+    "wikimedia_commons": "Category:Boulak El Dakrour station",
+    "wikipedia": "en:Boulak El Dakrour station"
+  }
+},
+{
+  "type": "node",
+  "id": 11926706145,
+  "lat": 30.0249004,
+  "lon": 31.2013603,
+  "tags": {
+    "int_name": "Cairo University",
+    "name": "جامعة القاهرة",
+    "name:ar": "جامعة القاهرة",
+    "name:en": "Cairo University",
+    "name:es": "Universidad de El Cairo",
+    "name:fr": "Université du Caire",
+    "name:ml": "കെയ്റോ സർവകലാശാല",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q10276203",
+    "wikipedia": "en:Cairo University station"
+  }
+},
+{
+  "type": "node",
+  "id": 11926766474,
+  "lat": 30.0650735,
+  "lon": 31.2021562,
+  "tags": {
+    "name": "التوفيقية",
+    "name:en": "Al-Tawfikia",
+    "name:fa": "توفیقیه",
+    "name:ml": "അൽ-തൗഫീഖിയ",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wikidata": "Q106678995",
+    "wikipedia": "en:Tawfikia station"
+  }
+},
+{
+  "type": "node",
+  "id": 13481565286,
+  "lat": 30.0110280,
+  "lon": 31.2058746,
+  "tags": {
+    "construction": "station",
+    "int_name": "Giza",
+    "name": "جيزة",
+    "name:ar": "جيزة",
+    "name:de": "Giza",
+    "name:en": "Giza",
+    "name:fa": "جیزه",
+    "name:fr": "Giza",
+    "name:ml": "ഗിസ",
+    "public_transport": "station",
+    "railway": "construction",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13481565297,
+  "lat": 30.0006988,
+  "lon": 31.1781914,
+  "tags": {
+    "construction": "station",
+    "public_transport": "station",
+    "railway": "construction",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13481577267,
+  "lat": 30.0159516,
+  "lon": 31.2322027,
+  "tags": {
+    "construction": "station",
+    "int_name": "El-Malek El-Saleh",
+    "name": "الملك الصالح",
+    "name:ar": "الملك الصالح",
+    "name:de": "Al-Malek Al-Saleh",
+    "name:en": "Al-Malek Al-Saleh",
+    "name:fr": "Al-Malek Al-Saleh",
+    "public_transport": "station",
+    "railway": "construction",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13481579124,
+  "lat": 29.9881329,
+  "lon": 31.1303341,
+  "tags": {
+    "construction": "station",
+    "public_transport": "station",
+    "railway": "construction",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13484506013,
+  "lat": 29.9911998,
+  "lon": 31.1118746,
+  "tags": {
+    "construction": "station",
+    "public_transport": "station",
+    "railway": "construction",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13484506020,
+  "lat": 29.9946758,
+  "lon": 31.1230425,
+  "tags": {
+    "construction": "station",
+    "public_transport": "station",
+    "railway": "construction",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13484506021,
+  "lat": 29.9859001,
+  "lon": 31.1390475,
+  "tags": {
+    "construction": "station",
+    "public_transport": "station",
+    "railway": "construction",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13484506022,
+  "lat": 29.9903757,
+  "lon": 31.1508330,
+  "tags": {
+    "construction": "station",
+    "public_transport": "station",
+    "railway": "construction",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13484506023,
+  "lat": 29.9938391,
+  "lon": 31.1600352,
+  "tags": {
+    "construction": "station",
+    "public_transport": "station",
+    "railway": "construction",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13484506024,
+  "lat": 29.9978184,
+  "lon": 31.1705876,
+  "tags": {
+    "construction": "station",
+    "public_transport": "station",
+    "railway": "construction",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13484506025,
+  "lat": 30.0038476,
+  "lon": 31.1864458,
+  "tags": {
+    "construction": "station",
+    "public_transport": "station",
+    "railway": "construction",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13484506026,
+  "lat": 30.0069215,
+  "lon": 31.1946645,
+  "tags": {
+    "construction": "station",
+    "public_transport": "station",
+    "railway": "construction",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13484506027,
+  "lat": 30.0154066,
+  "lon": 31.2143300,
+  "tags": {
+    "construction": "station",
+    "public_transport": "station",
+    "railway": "construction",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13484506028,
+  "lat": 30.0158565,
+  "lon": 31.2246704,
+  "tags": {
+    "construction": "station",
+    "name": "الروضه",
+    "public_transport": "station",
+    "railway": "construction",
+    "station": "subway",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 14107180933,
+  "lat": 29.8690198,
+  "lon": 31.3203657,
+  "tags": {
+    "int_name": "Helwan University",
+    "name": "جامعة حلوان",
+    "name:ar": "جامعة حلوان",
+    "name:de": "Helwan Universität",
+    "name:en": "Helwan University",
+    "name:fa": "دانشگاه حلوان",
+    "name:fr": "Université Helwan",
+    "name:ml": "ഹെൽവാൻ സർവകലാശാല",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes"
+  }
+}
+
+  ]
+}
