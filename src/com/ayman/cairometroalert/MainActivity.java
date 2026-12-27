@@ -4,6 +4,10 @@ import android.Manifest;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Context;
+import android.content.Intent;
+import android.net.Uri;
+import android.os.PowerManager;
+import android.provider.Settings;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.content.res.ColorStateList;
@@ -13,15 +17,10 @@ import android.graphics.drawable.GradientDrawable;
 import android.location.Location;
 import android.location.LocationListener;
 import android.location.LocationManager;
-import android.media.AudioManager;
-import android.media.ToneGenerator;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
-import android.os.VibrationEffect;
-import android.os.Vibrator;
-import android.speech.tts.TextToSpeech;
 import android.view.Gravity;
 import android.view.View;
 import android.view.WindowManager;
@@ -33,7 +32,7 @@ import java.text.SimpleDateFormat;
 import java.util.*;
 
 /**
- * Cairo Metro station alert, v1.5 light merged design.
+ * Cairo Metro station alert, v1.7 light merged design + background tracking service.
  * Fully offline: embedded data, no INTERNET permission, GPS via LocationManager.
  * Sound mode defaults to speech at the start of EVERY trip.
  */
@@ -61,6 +60,7 @@ public class MainActivity extends Activity implements LocationListener {
     private TextView summaryView, nearestNote;
     private Button starBtn;
     private LinearLayout favSection;
+    private LinearLayout permCardContainer;
     private static final String FAV_PREFS = "favorites";
     private boolean locatingNearest;
     private final Runnable nearestTimeout = () -> {
@@ -88,13 +88,15 @@ public class MainActivity extends Activity implements LocationListener {
     private TextView tripProgressText;
     private View lineStrip;
     private Button advanceBtn;
-    private TextToSpeech tts;
-    private boolean ttsReady;
-    private ToneGenerator toneGen;
+    private Alerter alerter;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private LocationManager locationManager;
-    private long lastAdvanceMs;
-    private final Set<String> announced = new HashSet<>();
+    private final SharedPreferences.OnSharedPreferenceChangeListener tripSyncListener =
+            (prefs, key) -> {
+                if (key != null && (key.equals("trip_pos") || key.equals("active")
+                        || key.equals("state") || key.equals("trip_sound")))
+                    handler.post(this::syncFromStore);
+            };
 
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
@@ -111,14 +113,9 @@ public class MainActivity extends Activity implements LocationListener {
             displayToEn.put(s.ar, s.en);
         }
         Collections.sort(displayNames);
-        tts = new TextToSpeech(this, status -> {
-            if (status == TextToSpeech.SUCCESS) {
-                int r = tts.setLanguage(new Locale("ar"));
-                ttsReady = r != TextToSpeech.LANG_MISSING_DATA && r != TextToSpeech.LANG_NOT_SUPPORTED;
-            }
-        });
-        try { toneGen = new ToneGenerator(AudioManager.STREAM_NOTIFICATION, 100); }
-        catch (Exception ignored) { toneGen = null; }
+        alerter = new Alerter(this);
+        getSharedPreferences(MetroWidgetProvider.PREFS, MODE_PRIVATE)
+                .registerOnSharedPreferenceChangeListener(tripSyncListener);
         if (!restoreSavedTrip()) showPlanScreen();
     }
 
@@ -241,6 +238,9 @@ public class MainActivity extends Activity implements LocationListener {
         favSection.setOrientation(LinearLayout.VERTICAL);
         favSection.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
         body.addView(favSection);
+        permCardContainer = new LinearLayout(this);
+        permCardContainer.setOrientation(LinearLayout.VERTICAL);
+        body.addView(permCardContainer);
         body.addView(text("اختار محطة الركوب ومحطة النزول. التطبيق هيحسب المسار والتذكرة والوقت، وينبهك قبل محطتك ومحطة التغيير. بيشتغل من غير نت خالص.", 15, false, MUTED));
 
         // Boarding + destination stacked close together in one card,
@@ -331,13 +331,26 @@ public class MainActivity extends Activity implements LocationListener {
         start.setTextSize(21);
         start.setOnClickListener(v -> {
             if (route == null) calculate();
-            if (route != null) showTrackScreen();
+            if (route == null) return;
+            if (missingPermissions().isEmpty()) { showTrackScreen(); return; }
+            StringBuilder msg = new StringBuilder(
+                    "في صلاحيات ناقصة، والويدجت والتتبع في الخلفية محتاجينها:\n");
+            for (String[] m : missingPermissions()) msg.append("\n- ").append(m[1]);
+            msg.append("\n\nفعّلها من الكارت اللي فوق بأزرار «فعّل من الإعدادات»، "
+                    + "أو ابدأ على أي حال واستخدم زرار «عديت محطة» يدوي.");
+            new AlertDialog.Builder(this)
+                    .setTitle("صلاحيات ناقصة")
+                    .setMessage(msg.toString())
+                    .setPositiveButton("ابدأ على أي حال", (d, w) -> showTrackScreen())
+                    .setNegativeButton("فعّل الصلاحيات", null)
+                    .show();
         });
         body.addView(start, lp(-1, dp(62), 14));
 
         root.addView(body, new LinearLayout.LayoutParams(-1, 0, 1f));
         setContentView(root);
         refreshFavorites();
+        refreshPermissionsCard();
         updateStar();
     }
 
@@ -577,7 +590,7 @@ public class MainActivity extends Activity implements LocationListener {
     private void applyNearestStation(Location loc) {
         locatingNearest = false;
         handler.removeCallbacks(nearestTimeout);
-        if (!tracking) stopGps();
+        stopGps();
         RouteLogic.Station nearest = null;
         float nearestDist = Float.MAX_VALUE;
         float[] dist = new float[1];
@@ -667,8 +680,7 @@ public class MainActivity extends Activity implements LocationListener {
             soundMode = SOUND_SPEECH; // default every new trip: speech
             tripStartedMs = System.currentTimeMillis();
         }
-        announced.clear();
-        lastAdvanceMs = 0;
+        if (!restored) TripStore.clearAnnounced(this);
 
         LinearLayout root = screenRoot();
         root.addView(header("تنبيه المترو"));
@@ -676,6 +688,9 @@ public class MainActivity extends Activity implements LocationListener {
         root.addView(lineStrip, new LinearLayout.LayoutParams(-1, dp(5)));
 
         LinearLayout body = body();
+        permCardContainer = new LinearLayout(this);
+        permCardContainer.setOrientation(LinearLayout.VERTICAL);
+        body.addView(permCardContainer);
         routeSummaryView = text("", 16, false, MUTED);
         body.addView(routeSummaryView);
 
@@ -725,7 +740,14 @@ public class MainActivity extends Activity implements LocationListener {
         Button undo = new Button(this);
         undo.setText("رجوع"); undo.setTextSize(17); undo.setTextColor(NAVY); undo.setAllCaps(false);
         undo.setBackground(rounded(Color.WHITE, CARD_BORDER, 12));
-        undo.setOnClickListener(v -> { if (pos > 0) { pos--; announced.clear(); updateTrackUi(); } });
+        undo.setOnClickListener(v -> {
+            if (pos <= 0) return;
+            TripStore.Trip t = TripStore.setPosIfCurrent(this, pos, pos - 1);
+            if (t == null) { syncFromStore(); return; }
+            pos = t.pos;
+            updateTrackUi();
+            TrackingService.start(this); // in case undo followed arrival
+        });
         Button stop = new Button(this);
         stop.setText("إنهاء الرحلة"); stop.setTextSize(17); stop.setTextColor(RED); stop.setAllCaps(false);
         stop.setBackground(rounded(Color.WHITE, CARD_BORDER, 12));
@@ -739,11 +761,13 @@ public class MainActivity extends Activity implements LocationListener {
         root.addView(body, new LinearLayout.LayoutParams(-1, 0, 1f));
         setContentView(root);
         refreshSoundButtons();
-        requestLocation();
-        updateTrackUi();
+        refreshPermissionsCard();
+        updateTrackUi(); // persist state first so the service can read it
+        requestPermissionsAndStartService();
         if (!restored) {
             RouteLogic.Leg first = route.legs.get(0);
-            announce("اركب خط " + first.line + " اتجاه " + first.directionAr + "، وهننبهك قبل محطتك", 1);
+            alerter.announce("اركب خط " + first.line + " اتجاه " + first.directionAr
+                    + "، وهننبهك قبل محطتك", 1, soundMode, null);
         }
     }
 
@@ -773,9 +797,7 @@ public class MainActivity extends Activity implements LocationListener {
             b.setText(labels[i]); b.setTextSize(16); b.setAllCaps(false);
             b.setOnClickListener(v -> {
                 soundMode = mode; refreshSoundButtons();
-                if (tracking && route != null) persistTripFields(
-                        getSharedPreferences(MetroWidgetProvider.PREFS, MODE_PRIVATE).edit(),
-                        true); // trip stays active until إنهاء الرحلة, incl. arrived
+                if (tracking && route != null) TripStore.setSoundMode(this, mode);
             });
             soundBtns[i] = b;
             seg.addView(b, new LinearLayout.LayoutParams(0, -1, 1f));
@@ -793,25 +815,44 @@ public class MainActivity extends Activity implements LocationListener {
         }
     }
 
-    // ---------- GPS ----------
-    private void requestLocation() {
-        if (Build.VERSION.SDK_INT >= 23
-                && checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION)
-                        != PackageManager.PERMISSION_GRANTED) {
-            requestPermissions(new String[]{
-                    Manifest.permission.ACCESS_FINE_LOCATION,
-                    Manifest.permission.ACCESS_COARSE_LOCATION}, 1);
-        } else startGps();
+    // ---------- permissions + background tracking service ----------
+    private void requestPermissionsAndStartService() {
+        List<String> needed = new ArrayList<>();
+        if (checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION)
+                != PackageManager.PERMISSION_GRANTED)
+            needed.add(Manifest.permission.ACCESS_FINE_LOCATION);
+        if (checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION)
+                != PackageManager.PERMISSION_GRANTED)
+            needed.add(Manifest.permission.ACCESS_COARSE_LOCATION);
+        if (Build.VERSION.SDK_INT >= 33
+                && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
+                        != PackageManager.PERMISSION_GRANTED)
+            needed.add(Manifest.permission.POST_NOTIFICATIONS);
+        if (!needed.isEmpty())
+            requestPermissions(needed.toArray(new String[0]), 1);
+        // Start now too: if location is already granted the service runs while
+        // the notification prompt is answered; if not, it stops itself and
+        // onRequestPermissionsResult starts it after a grant.
+        TrackingService.start(this);
     }
     @Override public void onRequestPermissionsResult(int code, String[] perms, int[] results) {
         boolean granted = false;
         for (int r : results) if (r == PackageManager.PERMISSION_GRANTED) granted = true;
-        if (code == 1 && granted) startGps();
-        else if (code == 2) {
+        if (code == 3 || code == 4) {
+            refreshPermissionsCard();
+            if (tracking && TrackingService.hasLocationPermission(this))
+                TrackingService.start(this);
+        } else if (code == 1) {
+            if (TrackingService.hasLocationPermission(this)) TrackingService.start(this);
+            else Toast.makeText(this,
+                    "من غير صلاحية الموقع التتبع التلقائي والويدجت مش هيتحدثوا في الخلفية، واستخدم زرار «عديت محطة»",
+                    Toast.LENGTH_LONG).show();
+        } else if (code == 2) {
             if (granted) findNearestStation();
             else nearestMsg("من غير صلاحية الموقع مش هقدر أجيب أقرب محطة. اختارها يدوي، أو اسمح بالصلاحية وحاول تاني.", RED);
         }
     }
+    /** Activity GPS is only for the nearest-station button; trip GPS is the service's. */
     private void startGps() {
         try {
             locationManager = (LocationManager) getSystemService(Context.LOCATION_SERVICE);
@@ -827,52 +868,180 @@ public class MainActivity extends Activity implements LocationListener {
         }
     }
     @Override public void onLocationChanged(Location loc) {
-        if (locatingNearest) { applyNearestStation(loc); return; }
-        if (!tracking || route == null || pos + 1 >= route.path.size()) return;
-        if (System.currentTimeMillis() - lastAdvanceMs < 20000) return;
-        RouteLogic.Station next = RouteLogic.station(route.path.get(pos + 1));
-        if (next == null || !next.hasCoords()) return;
-        float[] dist = new float[1];
-        Location.distanceBetween(loc.getLatitude(), loc.getLongitude(), next.lat, next.lon, dist);
-        if (dist[0] <= 400 && (!loc.hasAccuracy() || loc.getAccuracy() <= 500)) advance(false);
+        if (locatingNearest) applyNearestStation(loc);
     }
     @Override public void onProviderEnabled(String p) {}
     @Override public void onProviderDisabled(String p) {}
     @Override public void onStatusChanged(String p, int s, Bundle b) {}
 
+    /** Reflect service-side advances (GPS) in the open tracking screen. */
+    private void syncFromStore() {
+        if (!tracking || route == null) return;
+        TripStore.Trip t = TripStore.load(this);
+        if (t == null) {
+            tracking = false;
+            showPlanScreen();
+            return;
+        }
+        if (t.pos != pos || t.soundMode != soundMode) {
+            pos = t.pos;
+            soundMode = t.soundMode;
+            refreshSoundButtons();
+            updateTrackUi();
+        }
+    }
+
+    @Override protected void onResume() {
+        super.onResume();
+        syncFromStore();
+        refreshPermissionsCard(); // banner disappears once enabled in Settings
+        if (tracking && TrackingService.hasLocationPermission(this))
+            TrackingService.start(this);
+    }
+
+    // ---------- permissions card ----------
+    /** Missing items as [key, title, why]. Empty when everything is enabled. */
+    private List<String[]> missingPermissions() {
+        List<String[]> out = new ArrayList<>();
+        if (checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION)
+                != PackageManager.PERMISSION_GRANTED)
+            out.add(new String[]{"location", "الموقع الدقيق",
+                    "عشان التطبيق يعرف إنك قربت من المحطة ويقدّم الويدجت لوحده في الخلفية"});
+        LocationManager lm = (LocationManager) getSystemService(Context.LOCATION_SERVICE);
+        boolean gpsOn = false;
+        try {
+            gpsOn = lm.isProviderEnabled(LocationManager.GPS_PROVIDER)
+                    || lm.isProviderEnabled(LocationManager.NETWORK_PROVIDER);
+        } catch (Exception ignored) {}
+        if (!gpsOn)
+            out.add(new String[]{"gps", "خدمة الموقع (GPS) مقفولة",
+                    "من غيرها مفيش تتبع تلقائي أثناء الحركة"});
+        if (Build.VERSION.SDK_INT >= 33
+                && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
+                        != PackageManager.PERMISSION_GRANTED)
+            out.add(new String[]{"notifications", "الإشعارات",
+                    "عشان إشعار التتبع يظهر فيه المحطة الجاية والتقدم وانت برا التطبيق"});
+        try {
+            PowerManager pm = (PowerManager) getSystemService(Context.POWER_SERVICE);
+            if (pm != null && !pm.isIgnoringBatteryOptimizations(getPackageName()))
+                out.add(new String[]{"battery", "تحسين البطارية",
+                        "لو شغال على التطبيق، أندرويد ممكن يوقف التتبع في الخلفية والويدجت يعلّق"});
+        } catch (Exception ignored) {}
+        return out;
+    }
+
+    private void refreshPermissionsCard() {
+        if (permCardContainer == null) return;
+        permCardContainer.removeAllViews();
+        List<String[]> missing = missingPermissions();
+        if (missing.isEmpty()) { permCardContainer.setVisibility(View.GONE); return; }
+        permCardContainer.setVisibility(View.VISIBLE);
+        LinearLayout card = new LinearLayout(this);
+        card.setOrientation(LinearLayout.VERTICAL);
+        card.setBackground(rounded(Color.rgb(255, 244, 224),
+                MetroWidgetProvider.AMBER, 16));
+        card.setPadding(dp(14), dp(10), dp(14), dp(10));
+        card.addView(text("صلاحيات محتاجها التتبع في الخلفية والويدجت", 16, true, INK));
+        for (final String[] m : missing) {
+            LinearLayout row = new LinearLayout(this);
+            row.setOrientation(LinearLayout.HORIZONTAL);
+            row.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            LinearLayout texts = new LinearLayout(this);
+            texts.setOrientation(LinearLayout.VERTICAL);
+            texts.addView(text(m[1], 15, true, INK));
+            texts.addView(text(m[2], 13, false, MUTED));
+            row.addView(texts, new LinearLayout.LayoutParams(0, -2, 1f));
+            Button btn = new Button(this);
+            btn.setText("location".equals(m[0]) || "notifications".equals(m[0])
+                    ? "اسمح" : "فعّل من الإعدادات");
+            btn.setTextSize(14); btn.setTextColor(Color.WHITE); btn.setAllCaps(false);
+            btn.setTypeface(Typeface.DEFAULT_BOLD);
+            btn.setBackground(rounded(NAVY, 0, 10));
+            btn.setOnClickListener(v -> fixPermission(m[0]));
+            LinearLayout.LayoutParams btnLp = new LinearLayout.LayoutParams(-2, dp(44));
+            btnLp.setMarginStart(dp(10));
+            row.addView(btn, btnLp);
+            card.addView(row, lp(-1, -2, 8));
+        }
+        permCardContainer.addView(card, lp(-1, -2, 0));
+        View spacer = new View(this);
+        permCardContainer.addView(spacer, new LinearLayout.LayoutParams(-1, dp(12)));
+    }
+
+    private boolean askedBefore(String key) {
+        return getSharedPreferences("perm_asked", MODE_PRIVATE).getBoolean(key, false);
+    }
+    private void markAsked(String key) {
+        getSharedPreferences("perm_asked", MODE_PRIVATE).edit()
+                .putBoolean(key, true).apply();
+    }
+
+    /** One tap straight to the right place: runtime prompt, or the exact Settings screen. */
+    private void fixPermission(String key) {
+        try {
+            switch (key) {
+                case "location":
+                    if (!askedBefore("location")
+                            || shouldShowRequestPermissionRationale(
+                                    Manifest.permission.ACCESS_FINE_LOCATION)) {
+                        markAsked("location");
+                        requestPermissions(new String[]{
+                                Manifest.permission.ACCESS_FINE_LOCATION,
+                                Manifest.permission.ACCESS_COARSE_LOCATION}, 3);
+                    } else {
+                        startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                                Uri.parse("package:" + getPackageName())));
+                    }
+                    break;
+                case "gps":
+                    startActivity(new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS));
+                    break;
+                case "notifications":
+                    if (Build.VERSION.SDK_INT >= 33 && (!askedBefore("notifications")
+                            || shouldShowRequestPermissionRationale(
+                                    Manifest.permission.POST_NOTIFICATIONS))) {
+                        markAsked("notifications");
+                        requestPermissions(new String[]{
+                                Manifest.permission.POST_NOTIFICATIONS}, 4);
+                    } else if (Build.VERSION.SDK_INT >= 26) {
+                        Intent i = new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS);
+                        i.putExtra(Settings.EXTRA_APP_PACKAGE, getPackageName());
+                        startActivity(i);
+                    }
+                    break;
+                case "battery":
+                    try {
+                        startActivity(new Intent(
+                                Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
+                                Uri.parse("package:" + getPackageName())));
+                    } catch (Exception e) {
+                        startActivity(new Intent(
+                                Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS));
+                    }
+                    break;
+            }
+        } catch (Exception e) {
+            Toast.makeText(this, "معرفتش أفتح الإعدادات، افتحها يدوي من إعدادات الموبايل",
+                    Toast.LENGTH_LONG).show();
+        }
+    }
+
     private void advance(boolean manual) {
         if (pos + 1 >= route.path.size()) return;
-        pos++;
-        lastAdvanceMs = System.currentTimeMillis();
+        TripStore.Trip t = TripStore.advanceIfCurrent(this, pos);
+        if (t == null) { syncFromStore(); return; } // service already advanced
+        pos = t.pos;
         updateTrackUi();
-        checkAlerts();
+        alerter.fireDueAlert(t);
     }
 
     // ---------- route position helpers ----------
-    private int nextTransferIndex() {
-        int idx = 0;
-        for (int i = 0; i < route.legs.size() - 1; i++) {
-            idx += route.legs.get(i).stops();
-            if (idx > pos) return idx;
-        }
-        return -1;
-    }
+    private int nextTransferIndex() { return TripStore.nextTransferIndex(route, pos); }
     private RouteLogic.Leg legAfterTransfer(int transferIdx) {
-        int idx = 0;
-        for (int i = 0; i < route.legs.size() - 1; i++) {
-            idx += route.legs.get(i).stops();
-            if (idx == transferIdx) return route.legs.get(i + 1);
-        }
-        return null;
+        return TripStore.legAfterTransfer(route, transferIdx);
     }
-    private RouteLogic.Leg currentLeg() {
-        int idx = 0;
-        for (RouteLogic.Leg leg : route.legs) {
-            idx += leg.stops();
-            if (pos < idx) return leg;
-        }
-        return route.legs.get(route.legs.size() - 1);
-    }
+    private RouteLogic.Leg currentLeg() { return TripStore.currentLeg(route, pos); }
     private int remainingTransfers() {
         int n = 0, idx = 0;
         for (int i = 0; i < route.legs.size() - 1; i++) {
@@ -881,94 +1050,7 @@ public class MainActivity extends Activity implements LocationListener {
         }
         return n;
     }
-    private boolean isTransferIndex(int i) {
-        int idx = 0;
-        for (int k = 0; k < route.legs.size() - 1; k++) {
-            idx += route.legs.get(k).stops();
-            if (idx == i) return true;
-        }
-        return false;
-    }
-
-    // ---------- alerts ----------
-    private void checkAlerts() {
-        int destIdx = route.path.size() - 1;
-        int remaining = destIdx - pos;
-        if (pos == destIdx) {
-            alert("arrive-dest", "وصلت محطتك " + RouteLogic.ar(destEn) + ". انزل هنا، رحلة سعيدة",
-                    new long[]{0, 600, 200, 600, 200, 600}, 3);
-            return;
-        }
-        int idx = 0;
-        for (int i = 0; i < route.legs.size() - 1; i++) {
-            idx += route.legs.get(i).stops();
-            if (idx == pos) {
-                RouteLogic.Leg next = route.legs.get(i + 1);
-                alert("transfer-" + idx, "انزل هنا في " + RouteLogic.ar(route.path.get(pos))
-                        + " وغيّر لخط " + next.line + " اتجاه " + next.directionAr,
-                        new long[]{0, 500, 200, 500}, 3);
-                return;
-            }
-        }
-        int transferIdx = nextTransferIndex();
-        if (transferIdx > 0) {
-            int toTransfer = transferIdx - pos;
-            RouteLogic.Leg next = legAfterTransfer(transferIdx);
-            if (toTransfer == 2)
-                alert("t2-" + transferIdx, "فاضل محطتين على محطة التغيير "
-                        + RouteLogic.ar(route.path.get(transferIdx)), new long[]{0, 300}, 1);
-            else if (toTransfer == 1)
-                alert("t1-" + transferIdx, "المحطة الجاية هي محطة التغيير "
-                        + RouteLogic.ar(route.path.get(transferIdx)) + "، استعد تنزل وتغيّر لخط "
-                        + (next == null ? "" : next.line + " اتجاه " + next.directionAr),
-                        new long[]{0, 400, 150, 400}, 2);
-            return;
-        }
-        if (remaining == 2)
-            alert("d2", "فاضل محطتين على محطتك " + RouteLogic.ar(destEn), new long[]{0, 300}, 1);
-        else if (remaining == 1)
-            alert("d1", "المحطة الجاية هي محطتك " + RouteLogic.ar(destEn) + "، استعد تنزل",
-                    new long[]{0, 400, 150, 400}, 2);
-    }
-
-    private void alert(String key, String msg, long[] pattern, int beeps) {
-        if (!announced.add(key)) return;
-        announce(msg, beeps);
-        vibrate(pattern);
-    }
-
-    /** Sound according to the per-trip mode; vibration is handled by caller for alerts. */
-    private void announce(String msg, int beeps) {
-        if (soundMode == SOUND_SPEECH) {
-            if (ttsReady && tts != null)
-                tts.speak(msg, TextToSpeech.QUEUE_FLUSH, null, "metro-alert");
-            else playBeeps(beeps); // no Arabic voice: fall back to tone
-        } else if (soundMode == SOUND_TONE) {
-            playBeeps(beeps);
-        }
-        // SOUND_SILENT: vibration + banner only
-    }
-
-    private void playBeeps(int count) {
-        if (toneGen == null) return;
-        for (int i = 0; i < count; i++) {
-            handler.postDelayed(() -> {
-                try { toneGen.startTone(ToneGenerator.TONE_PROP_BEEP, 350); }
-                catch (Exception ignored) {}
-            }, i * 500L);
-        }
-    }
-
-    private void vibrate(long[] pattern) {
-        try {
-            Vibrator vib = (Vibrator) getSystemService(Context.VIBRATOR_SERVICE);
-            if (vib != null) {
-                if (Build.VERSION.SDK_INT >= 26)
-                    vib.vibrate(VibrationEffect.createWaveform(pattern, -1));
-                else vib.vibrate(pattern, -1);
-            }
-        } catch (Exception ignored) {}
-    }
+    private boolean isTransferIndex(int i) { return TripStore.isTransferIndex(route, i); }
 
     // ---------- tracking UI ----------
     private void updateTrackUi() {
@@ -1077,107 +1159,34 @@ public class MainActivity extends Activity implements LocationListener {
             more.setPadding(dp(14), dp(6), 0, 0);
             timelineView.addView(more);
         }
-        TextView hint = text("لو الـ GPS مش شغال تحت الأرض، دوس «عديت محطة» كل ما القطر يعدي محطة.",
+        TextView hint = text("التتبع شغال في الخلفية والويدجت بيتحدث لوحده. لو الـ GPS مش شغال تحت الأرض، دوس «عديت محطة» كل ما القطر يعدي محطة.",
                 13, false, MUTED);
         hint.setPadding(dp(8), dp(10), 0, 0);
         timelineView.addView(hint);
     }
 
     // ---------- widget + persisted trip state ----------
-    /** Full trip state so closing/reopening the app mid-trip restores it. */
-    private void persistTripFields(SharedPreferences.Editor e, boolean active) {
-        e.putBoolean("active", active);
-        e.putString("trip_start_en", startEn);
-        e.putString("trip_dest_en", destEn);
-        e.putInt("trip_pos", pos);
-        e.putInt("trip_sound", soundMode);
-        e.putLong("trip_started_ms", tripStartedMs);
-        e.putLong("trip_updated_ms", System.currentTimeMillis());
-        e.apply();
-    }
-
-    /** Widget/app state for progress + colors; nearest event decides. */
     private String tripState(boolean arrived, int transferIdx, int remaining) {
-        if (arrived) return MetroWidgetProvider.STATE_ARRIVED;
-        if (isTransferIndex(pos)) return MetroWidgetProvider.STATE_AT_TRANSFER;
-        if (transferIdx == pos + 1) return MetroWidgetProvider.STATE_NEXT_TRANSFER;
-        if (remaining == 1) return MetroWidgetProvider.STATE_NEXT_DEST;
-        if (remaining == 2 || (transferIdx > 0 && transferIdx - pos == 2))
-            return MetroWidgetProvider.STATE_WARN2;
-        return MetroWidgetProvider.STATE_NORMAL;
+        return TripStore.tripState(route, pos);
     }
 
     private void saveWidgetState(boolean arrived, boolean nextIsTransfer, int transferIdx,
                                  RouteLogic.Leg leg) {
-        int destIdx = route.path.size() - 1;
-        int remaining = destIdx - pos;
-        SharedPreferences.Editor e =
-                getSharedPreferences(MetroWidgetProvider.PREFS, MODE_PRIVATE).edit();
-        // Arrival shows green "وصلت محطتك" in the widget; إنهاء الرحلة (or a
-        // new trip / 6h reconcile) clears it back to idle رحلة جديدة.
-        e.putBoolean("active", true);
-        e.putString("state", tripState(arrived, transferIdx, remaining));
-        e.putInt("progress_passed", pos);
-        e.putInt("progress_total", destIdx);
-        e.putInt("remaining", remaining);
-        e.putString("trip_start_en", startEn);
-        e.putString("trip_dest_en", destEn);
-        e.putInt("trip_pos", pos);
-        e.putInt("trip_sound", soundMode);
-        e.putLong("trip_started_ms", tripStartedMs);
-        e.putLong("trip_updated_ms", System.currentTimeMillis());
-        e.putInt("line", leg.line);
-        if (arrived) {
-            e.putString("title", "وصلت محطتك");
-            e.putString("next", RouteLogic.ar(destEn));
-            e.putString("sub", "انزل هنا - رحلة سعيدة");
-        } else if (isTransferIndex(pos)) {
-            RouteLogic.Leg next = legAfterTransfer(pos);
-            e.putString("title", "محطة التغيير - انزل هنا");
-            e.putString("next", RouteLogic.ar(route.path.get(pos)));
-            e.putString("sub", next == null ? "" :
-                    "انزل وغيّر لخط " + next.line + " اتجاه " + next.directionAr);
-        } else {
-            e.putString("title", remaining == 1 ? "المحطة الجاية هي محطتك"
-                    : nextIsTransfer ? "المحطة الجاية هي محطة التغيير"
-                    : remaining == 2 ? "فاضل محطتين على محطتك"
-                    : (transferIdx > 0 && transferIdx - pos == 2)
-                            ? "فاضل محطتين على محطة التغيير" : "المحطة الجاية");
-            e.putString("next", RouteLogic.ar(route.path.get(pos + 1)));
-            String sub = "فاضل " + remaining + " محطة - "
-                    + RouteLogic.ar(route.path.get(pos)) + " - " + RouteLogic.ar(destEn);
-            if (nextIsTransfer) {
-                RouteLogic.Leg next = legAfterTransfer(transferIdx);
-                if (next != null) sub = "انزل وغيّر لخط " + next.line + " اتجاه " + next.directionAr;
-            }
-            e.putString("sub", sub);
-        }
-        e.putString("last_trip", RouteLogic.ar(startEn) + " - " + RouteLogic.ar(destEn));
-        e.apply();
-        MetroWidgetProvider.updateAll(this);
+        TripStore.write(this, startEn, destEn, route, pos, soundMode, tripStartedMs);
     }
 
     private void endTripState() {
-        SharedPreferences.Editor e =
-                getSharedPreferences(MetroWidgetProvider.PREFS, MODE_PRIVATE).edit();
-        e.putBoolean("active", false);
-        e.remove("trip_start_en"); e.remove("trip_dest_en");
-        e.remove("trip_pos"); e.remove("trip_sound");
-        e.remove("trip_started_ms"); e.remove("trip_updated_ms");
-        e.remove("state"); e.remove("progress_passed");
-        e.remove("progress_total"); e.remove("remaining");
-        if (startEn != null && destEn != null
-                && RouteLogic.station(startEn) != null && RouteLogic.station(destEn) != null)
-            e.putString("last_trip", RouteLogic.ar(startEn) + " - " + RouteLogic.ar(destEn));
-        e.apply();
-        MetroWidgetProvider.updateAll(this); // widget back to idle immediately
+        TrackingService.stop(this);
+        TripStore.endTrip(this, startEn, destEn);
     }
 
     @Override protected void onDestroy() {
         handler.removeCallbacks(nearestTimeout);
         stopGps();
-        if (tts != null) { tts.stop(); tts.shutdown(); }
-        if (toneGen != null) toneGen.release();
+        getSharedPreferences(MetroWidgetProvider.PREFS, MODE_PRIVATE)
+                .unregisterOnSharedPreferenceChangeListener(tripSyncListener);
+        if (alerter != null) alerter.shutdown();
+        // TrackingService keeps running in the background during a trip.
         super.onDestroy();
     }
 }
